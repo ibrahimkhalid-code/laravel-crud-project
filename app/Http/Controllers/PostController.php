@@ -47,7 +47,7 @@ class PostController extends Controller
     {
         return view('posts.edit', compact('post'));
     }
-     public function update(Request $request,Post $post)
+     public function update(Request $request, Post $post)
     {
         $request->validate([
             'title' => 'required',
@@ -55,19 +55,20 @@ class PostController extends Controller
             'PostLink' => 'required',
         ]);
 
-        $newPost = Post::create([
+        $post->update([
             'title' => $request->title,
             'posted_by' => $request->posted_by,
             'PostLink' => $request->PostLink,
         ]);
 
-        $post->delete();
-
-        return redirect()->route('posts.index')->with('success','Post updated successfully!');
+        return redirect()
+            ->route('posts.index')
+            ->with('success', 'Post updated successfully!');
     }
+
     public function truncate()
 {
-    DB::table('posts')->truncate(); // يمسح كل البيانات ويعيد الـ ID من 1
+    DB::table('posts')->truncate();
     return redirect()->route('posts.index')->with('success', 'All posts deleted and ID reset!');
 }
 }
